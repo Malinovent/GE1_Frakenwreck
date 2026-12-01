@@ -13,10 +13,11 @@ public class Health : MonoBehaviour
     [SerializeField] private GameObject damageSound;
 
     private int currentHealth;
+    private bool isInvincible = false;
 
     private void Start()
     {
-        FullHeal();        
+        FullHeal();
         //scoreTracker = GameObject.Find("Score Container").GetComponent<ScoreTracker>();
         //scoreTracker = FindObjectOfType<ScoreTracker>();
         //scoreTracker = GameObject.FindGameObjectWithTag("ScoreTracker").GetComponent<ScoreTracker>();
@@ -29,6 +30,9 @@ public class Health : MonoBehaviour
 
     public void TakeDamage(int damageAmount)
     {
+        if (isInvincible)
+            return;
+
         currentHealth -= damageAmount;
         onDamageTaken.Invoke();
 
@@ -63,5 +67,10 @@ public class Health : MonoBehaviour
         //S = Single Responsibility Principle
         //scoreTracker.AddPoints(pointsOnDeath);
         ScoreTracker.Singleton.AddPoints(pointsOnDeath);
+    }
+
+    public void SetInvincible(bool value)
+    {
+        isInvincible = value;
     }
 }
